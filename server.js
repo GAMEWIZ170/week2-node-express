@@ -6,7 +6,7 @@ const path = require("path");
 const PORT = process.env.PORT;
 
 
-app = express();
+const app = express();
 
 app.use(express.json());
 
@@ -28,7 +28,7 @@ app.post('/user', (req, res) => {
         return res.status(400).json({
             "error": "Missing fields"
         });
-    };
+    }
     res.send(`Hello, ${name}`);
 });
 
@@ -38,6 +38,6 @@ app.get('/user/:id', (req, res) => {
 });
 
 app.listen(PORT, ()=> {
-    console.log(`My Week 2 API Listening at http://localhost:3000`)
+    console.log(`My Week 2 API Listening at http://localhost:${PORT}`)
 });
 
